@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divya S — Freelance Command Dashboard &amp; Client Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/dashboard" class="brand">
+        <span class="brand-mark">DS</span>
+        <span>Freelancer Command Dashboard</span>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-outline btn-sm">← View Live Portfolio</a>
+        <a href="/#contact" class="btn btn-primary btn-sm">Test Client Form</a>
+        <button type="button" id="logout-btn" class="btn btn-outline btn-sm hidden" onclick="logoutDashboard()">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Auth Gate -->
+  <section id="auth-gate" class="container hidden" style="max-width:460px;padding:64px 24px;">
+    <div class="card">
+      <div class="section-kicker" id="auth-kicker">Protected Workspace</div>
+      <h2 id="auth-title" style="margin:0 0 8px;">Sign In to Your Dashboard</h2>
+      <p id="auth-desc" style="margin:0 0 18px;font-size:0.9rem;color:var(--ink-muted);">
+        Enter your dashboard password so your client leads and email settings stay private when hosted online.
+      </p>
+      <form id="auth-form">
+        <div class="field" style="margin-bottom:14px;">
+          <label for="auth-password">Dashboard Password</label>
+          <input id="auth-password" type="password" required minlength="4" placeholder="Enter password (min 4 characters)" />
+        </div>
+        <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="width:100%;">Unlock Dashboard</button>
+        <div id="auth-error" class="alert alert-error hidden"></div>
+      </form>
+    </div>
+  </section>
+
+  <main id="dashboard-main" class="container dash-shell hidden">
+    <div style="margin-bottom:20px;">
+      <div class="section-kicker">Welcome, Divya S</div>
+      <h1 style="margin:0 0 6px;font-size:1.75rem;letter-spacing:-0.02em;">Client Leads, Gmail Sync &amp; Beginner Playbook</h1>
+      <p style="margin:0;color:var(--ink-muted);font-size:0.95rem;">
+        Every inquiry from your website lands here automatically. Follow the guided steps below whenever a new client reaches out.
+      </p>
+    </div>
+
+    <!-- Top Tabs -->
+    <div class="dash-tabs">
+      <button type="button" class="dash-tab active" data-tab="leads-tab">1. Client Leads (<span id="tab-lead-count">0</span>)</button>
+      <button type="button" class="dash-tab" data-tab="mail-tab">2. Check Gmail Inbox</button>
+      <button type="button" class="dash-tab" data-tab="playbook-tab">3. Client Guide &amp; Pricing</button>
+      <button type="button" class="dash-tab" data-tab="settings-tab">4. Email Alert Settings</button>
+    </div>
+
+    <!-- TAB 1: LEADS -->
+    <section id="leads-tab" class="tab-panel">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Client Inquiries</div>
+          <div class="kpi-value" id="kpi-total">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">New (Needs Reply)</div>
+          <div class="kpi-value" style="color:var(--primary);" id="kpi-new">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Active Pipeline</div>
+          <div class="kpi-value" style="color:var(--amber);" id="kpi-active">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Won Projects</div>
+          <div class="kpi-value" style="color:var(--emerald);" id="kpi-won">0</div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+        <div id="status-filters" class="filter-tabs"></div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="loadLeads()">↻ Refresh Leads</button>
+      </div>
+
+      <div class="dash-split">
+        <div id="lead-list" class="lead-list"></div>
+        <div id="lead-detail" class="detail-panel">
+          <div style="color:var(--ink-muted);font-size:0.92rem;">
+            Select a client inquiry on the left to inspect their brief, update status, and generate a tailored reply or proposal.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MAIL CHECK -->
+    <section id="mail-tab" class="tab-panel hidden">
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h3 style="margin:0 0 4px;">Gmail Inbox Checker (sdivya1597@gmail.com)</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--ink-muted);">
+              Check incoming emails directly inside your dashboard and import any client inquiry into your pipeline with 1 click.
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="mail-query" style="width:auto;">
+              <option value="in:inbox">All Inbox (Recent)</option>
+              <option value="is:unread">Unread Only</option>
+              <option value="freelance OR project OR quote OR ai">Client / Project Keywords</option>
+            </select>
+            <button type="button" id="check-mail-btn" class="btn btn-primary btn-sm" onclick="checkGmailInbox()">
+              Check Gmail Now
+            </button>
+          </div>
+        </div>
+        <div id="mail-status-banner" class="alert alert-info" style="margin-top:14px;">
+          Click "Check Gmail Now" to sync recent messages from sdivya1597@gmail.com.
+        </div>
+      </div>
+      <div id="mail-results"></div>
+    </section>
+
+    <!-- TAB 3: PLAYBOOK & PRICING -->
+    <section id="playbook-tab" class="tab-panel hidden">
+      <div class="two-col" style="margin-bottom:24px;">
+        <div class="card">
+          <div class="section-kicker">Start Here</div>
+          <h3 style="margin:0 0 8px;">Your First-Week Freelance Launch Checklist</h3>
+          <p style="margin:0 0 14px;font-size:0.88rem;color:var(--ink-muted);">
+            Complete these 5 quick steps before sharing your portfolio link with clients.
+          </p>
+          <div id="launch-checklist"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-kicker">Beginner Pricing Helper</div>
+          <h3 style="margin:0 0 8px;">Quick Quote &amp; Milestone Calculator</h3>
+          <p style="margin:0 0 14px;font-size:0.88rem;color:var(--ink-muted);">
+            Not sure what to charge a new client? Pick the service and project size to get a safe beginner quote.
+          </p>
+          <div class="field" style="margin-bottom:12px;">
+            <label for="calc-service">Service Type</label>
+            <select id="calc-service"></select>
+          </div>
+          <div class="field" style="margin-bottom:12px;">
+            <label for="calc-scope">Complexity</label>
+            <select id="calc-scope">
+              <option value="1">Starter / MVP (Basic UI + Core Script)</option>
+              <option value="1.6">Standard (Backend + Frontend + Docs)</option>
+              <option value="2.4">Full Production (Multi-pipeline + Deployment)</option>
+            </select>
+          </div>
+          <div id="calc-output" class="alert alert-success" style="margin-top:6px;"></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <div class="section-kicker">Step-by-Step Client Guide</div>
+        <h2 style="margin:0;font-size:1.4rem;">Client Vantha Enna Pannanum? (What To Do When a Client Arrives)</h2>
+      </div>
+      <div id="playbook-steps" class="playbook-grid"></div>
+    </section>
+
+    <!-- TAB 4: SETTINGS -->
+    <section id="settings-tab" class="tab-panel hidden">
+      <div class="two-col">
+        <div class="card">
+          <div class="section-kicker">Instant Notifications &amp; IMAP Sync</div>
+          <h3 style="margin:0 0 8px;">Gmail Alert Settings</h3>
+          <p style="margin:0 0 16px;font-size:0.88rem;color:var(--ink-muted);">
+            Enable this if you want the website to automatically email <strong>sdivya1597@gmail.com</strong> whenever a new client submits the form (and check Gmail via IMAP when hosted online).
+          </p>
+          <form id="settings-form">
+            <div class="field" style="margin-bottom:12px;">
+              <label for="owner_email">Receive Client Alerts At</label>
+              <input id="owner_email" name="owner_email" type="email" required />
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+              <label for="smtp_user">Gmail Address (SMTP / IMAP User)</label>
+              <input id="smtp_user" name="smtp_user" type="email" required />
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+              <label for="smtp_app_password">Gmail 16-Character App Password</label>
+              <input id="smtp_app_password" name="smtp_app_password" type="password" placeholder="Leave blank to keep existing password" />
+              <span id="pw-status" style="font-size:0.78rem;color:var(--ink-subtle);"></span>
+            </div>
+            <div class="field" style="margin-bottom:16px;">
+              <label for="email_alerts_enabled">Email Alerts on New Website Lead</label>
+              <select id="email_alerts_enabled" name="email_alerts_enabled">
+                <option value="0">Disabled (Dashboard only)</option>
+                <option value="1">Enabled (Send email + save in Dashboard)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Email Settings</button>
+            <div id="settings-feedback" class="hidden"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-kicker">Quick Setup Guide</div>
+          <h3 style="margin:0 0 10px;">How to Create a Gmail App Password</h3>
+          <ol class="exp-list" style="margin-bottom:14px;">
+            <li>Open your Google Account (<strong>sdivya1597@gmail.com</strong>) → <strong>Security</strong>.</li>
+            <li>Make sure <strong>2-Step Verification</strong> is turned ON.</li>
+            <li>Search for <strong>App passwords</strong> in the Google Account search bar.</li>
+            <li>Create one named <em>Freelance Portfolio</em> — Google gives a 16-letter code.</li>
+            <li>Paste that 16-letter code here and set Alerts to <strong>Enabled</strong>.</li>
+          </ol>
+          <div class="tanglish-note">
+            <strong>Cloud Hosting Tip:</strong> Render free tier-la deploy panna, Render Environment Variables-la <code>SMTP_APP_PASSWORD</code> &amp; <code>EMAIL_ALERTS_ENABLED=1</code> set pannitingana server restart aanaalum alerts stop aagadhu!
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>

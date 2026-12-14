@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: divya-freelance-studio
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.9"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DASHBOARD_PASSWORD
+        sync: false
+      - key: OWNER_EMAIL
+        value: sdivya1597@gmail.com
+      - key: SMTP_USER
+        value: sdivya1597@gmail.com
+      - key: SMTP_APP_PASSWORD
+        sync: false
+      - key: EMAIL_ALERTS_ENABLED
+        value: "0"
