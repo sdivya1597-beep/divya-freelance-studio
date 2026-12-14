@@ -158,9 +158,14 @@ function populateFormOptions(services, budgetOptions) {
 }
 
 function renderDirectContact(profile) {
+  const topmateBtn = document.getElementById("topmate-hero-btn");
+  if (topmateBtn && profile.topmate) {
+    topmateBtn.href = profile.topmate;
+  }
   document.getElementById("direct-contact").innerHTML = `
     <div><strong>Email:</strong> <a href="mailto:${escapeHtml(profile.email)}" style="color:var(--primary);">${escapeHtml(profile.email)}</a></div>
     <div><strong>Phone / WhatsApp:</strong> ${escapeHtml(profile.phone)}</div>
+    <div><strong>Topmate (1:1 Call):</strong> <a href="${escapeHtml(profile.topmate)}" target="_blank" rel="noopener" style="color:var(--primary);">${escapeHtml(profile.topmate)}</a></div>
     <div><strong>GitHub:</strong> <a href="${escapeHtml(profile.github)}" target="_blank" rel="noopener" style="color:var(--primary);">${escapeHtml(profile.github)}</a></div>
     <div><strong>LinkedIn:</strong> <a href="${escapeHtml(profile.linkedin)}" target="_blank" rel="noopener" style="color:var(--primary);">${escapeHtml(profile.linkedin)}</a></div>
   `;

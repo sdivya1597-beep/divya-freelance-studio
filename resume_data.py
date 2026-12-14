@@ -8,6 +8,7 @@ PROFILE = {
     "phone": "+91 9894496345",
     "linkedin": "https://www.linkedin.com/in/divya-divya",
     "github": "https://github.com/sdivya1597-beep",
+    "topmate": "https://topmate.io/divya_s53",
     "availability": "Available for Freelance AI & Automation Projects",
     "summary": (
         "AI/ML Engineer with hands-on industry internship experience building and deploying "
